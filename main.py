@@ -42,6 +42,13 @@ def validate_entry(entry: str) -> None:
     if "\n" in entry or "\r" in entry:
         raise ValueError("entry must be a single line")
 
+    # Reject padding and irregular spacing that would otherwise slip past
+    # the length/word checks and alter the one-line presentation.
+    if entry != entry.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
+    if "\t" in entry or "  " in entry:
+        raise ValueError("entry must use single spaces between words")
+
     words = entry.split()
     if not words:
         raise ValueError("entry must not be blank")
