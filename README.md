@@ -8,11 +8,11 @@ Competition: https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-
 
 ## Entry
 
-> My tongue has inspected the same chipped tooth 200 times today, like quality control for a product nobody can return: ★★★★☆
+> My immune system treats pollen like a home invasion but lets a whole pizza walk in completely unsearched: ★★★★☆
 
 ## The joke
 
-A chipped tooth recruits the tongue as an unpaid quality-control inspector: it keeps returning to the same defect, checking it again and again, even though the human body is a product with no returns desk. Four stars, because despite the unfixable flaw, the overall experience is still pretty good.
+The immune system is wildly inconsistent security: a speck of pollen triggers a full home-invasion response, while an entire pizza is waved through completely unsearched. Four stars, because the overzealous guard is annoying, but the pizza policy is excellent.
 
 ## Run
 

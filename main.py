@@ -1,18 +1,17 @@
-#!/usr/bin/env python3
 """A one-line review of being human, written to /output/entry.txt.
 
-The joke: a chipped tooth turns the tongue into an unpaid quality-control
-inspector. It returns to the same defect some 200 times a day, checking
-whether the damage has changed, even though the product — the human body —
-comes with no returns desk and no replacement unit. The four-star rating
-says the experience is oddly good despite the flaw nobody can send back.
+The joke: the immune system is wildly inconsistent security. A speck of
+pollen triggers a full home-invasion response -- sneezing, streaming eyes,
+total lockdown -- while an entire pizza, arguably the bigger intruder, is
+waved through without so much as a pat-down. Four stars, because the
+overzealous guard is annoying, but the pizza policy is excellent.
 """
 
 from pathlib import Path
 
 ENTRY = (
-    "My tongue has inspected the same chipped tooth 200 times today, "
-    "like quality control for a product nobody can return: ★★★★☆"
+    "My immune system treats pollen like a home invasion but lets "
+    "a whole pizza walk in completely unsearched: ★★★★☆"
 )
 
 RATING = "★★★★☆"
