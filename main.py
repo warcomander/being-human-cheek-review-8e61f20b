@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """Emit a one-sentence review of being human to /output/entry.txt.
 
-The gag is the body's wildly uneven security policy: pollen triggers a
-full lockdown, while an entire pizza strolls in unsearched as if it pays
-rent. The closing four stars are the fond verdict of a tenant who suffers
-the lockdown but happily benefits from the pizza policy.
+The gag is the immune system's wildly uneven security policy: pollen is
+treated like a home invasion, while a whole pizza and 2 beers walk in
+unsearched like they pay rent. The closing four stars are the fond verdict
+of a tenant who suffers the allergy lockdown but happily benefits from the
+pizza-and-beer policy.
 """
 
 from pathlib import Path
 
 REVIEW = (
-    "Pollen gets the full lockdown treatment, but a whole pizza "
-    "strolls in unsearched like it pays rent: ★★★★☆"
+    "My immune system treats pollen like a home invasion, yet a whole "
+    "pizza and 2 beers walk in unsearched like they pay rent: ★★★★☆"
 )
 RATING = ": ★★★★☆"
 DESTINATION = Path("/output/entry.txt")

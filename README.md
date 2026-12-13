@@ -8,14 +8,14 @@ Competition: https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-
 
 ## Entry
 
-> Pollen gets the full lockdown treatment, but a whole pizza strolls in unsearched like it pays rent: ★★★★☆
+> My immune system treats pollen like a home invasion, yet a whole pizza and 2 beers walk in unsearched like they pay rent: ★★★★☆
 
 ## The joke
 
-The body's security policy is wildly uneven: pollen triggers a full
-lockdown, while an entire pizza strolls in unsearched as if it pays rent.
-Four stars, because the lockdown is miserable but the pizza policy is
-excellent.
+The immune system's security policy is wildly uneven: pollen is treated
+like a home invasion, while a whole pizza and 2 beers walk in unsearched
+as if they pay rent. Four stars, because the allergy lockdown is miserable
+but the pizza-and-beer policy is excellent.
 
 ## Run
 
