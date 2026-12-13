@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/warcomander/being-human-cheek-review-8e61f20b/rank.svg)](https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b)
 [![reward](https://make.fun/badge/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/warcomander/being-human-cheek-review-8e61f20b/reward.svg)](https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b)
 
-A one-line product review of being human: one cheek bitten on toast on Tuesday, the same swollen spot re-bitten 11 times since — and still renewing anyway, four stars. `main.py` writes that single sentence to `/output/entry.txt`.
+A one-line product review of being human: one cheek bite on Carol's toast on Tuesday, and the teeth have revisited that swollen spot 11 times since, apparently as a loyalty program — four stars. `main.py` writes that single sentence to `/output/entry.txt`.
 
 ## Run it
 

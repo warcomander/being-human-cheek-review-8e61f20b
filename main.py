@@ -1,16 +1,16 @@
 """One-line product review of being human.
 
-A disappointed customer bit their cheek on toast on Tuesday; their mouth
-has re-bitten that swollen spot 11 times since. The review closes with a
-four-star rating that collides with the complaint: renewing anyway.
+Rebuild after round 1 (rank 1297/2869): one cheek bite on Carol's toast
+on Tuesday, and the teeth have revisited that swollen spot 11 times
+since, apparently as a loyalty program. Four stars: fond, not fooled.
 """
 
 import os
 
 ENTRY = (
-    "I bit my cheek on toast Tuesday; my mouth has re-bitten that "
-    "swollen spot 11 times since, yet here I am renewing anyway: "
-    "★★★★☆"
+    "One cheek bite on Carol's toast Tuesday and my teeth have "
+    "revisited that swollen spot 11 times, apparently as a loyalty "
+    "program: ★★★★☆"
 )
 
 
