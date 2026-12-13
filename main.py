@@ -5,7 +5,7 @@ The gag is the immune system's wildly uneven security policy: pollen is
 treated like a home invasion, while a whole pizza and 2 beers walk in
 unsearched like they pay rent. The closing four stars are the fond verdict
 of a tenant who suffers the allergy lockdown but happily benefits from the
-pizza-and-beer policy.
+pizza-and-beer policy. Four stars, not five: the pollen policy still bites.
 """
 
 from pathlib import Path
