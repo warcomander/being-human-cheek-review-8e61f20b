@@ -1,81 +1,74 @@
-"""Emit a one-line review of being human.
+#!/usr/bin/env python3
+"""A one-line review of being human, written to /output/entry.txt.
 
-The review is a tiny field report from inside a mouth: one careless
-bite turns a cheek into a place the teeth keep returning to, as if
-pain were collecting loyalty points. The program validates the line
-against the competition limits before writing it anywhere, so a bad
-edit fails loudly instead of producing a malformed entry.
+The joke: a chipped tooth turns the tongue into an unpaid quality-control
+inspector. It returns to the same defect some 200 times a day, checking
+whether the damage has changed, even though the product — the human body —
+comes with no returns desk and no replacement unit. The four-star rating
+says the experience is oddly good despite the flaw nobody can send back.
 """
 
-import os
+from pathlib import Path
 
 ENTRY = (
-    "One cheek bite on Carol's toast Tuesday and my teeth have "
-    "revisited that swollen spot 11 times, apparently as a loyalty "
-    "program: ★★★★☆"
+    "My tongue has inspected the same chipped tooth 200 times today, "
+    "like quality control for a product nobody can return: ★★★★☆"
 )
 
-OUTPUT_DIR = "/output"
-OUTPUT_PATH = "/output/entry.txt"
+RATING = "★★★★☆"
+RATING_SUFFIX = f": {RATING}"
+OUTPUT_PATH = Path("/output/entry.txt")
+
 MAX_CHARACTERS = 180
 MAX_WORDS = 25
-FULL_STAR = "★"
-EMPTY_STAR = "☆"
-RATING_LENGTH = 5
-EXPECTED_FULL_STARS = 4
-EXPECTED_EMPTY_STARS = 1
-SENTENCE_ENDERS = (".", "!", "?")
+SENTENCE_ENDERS = ".!?"
 
 
-def validate(text):
-    """Check the entry against every stated format rule."""
-    if not text or not text.strip():
-        raise SystemExit("entry must not be empty")
-    if text != text.strip():
-        raise SystemExit("entry must not have surrounding whitespace")
-    if "\n" in text or "\r" in text:
-        raise SystemExit("entry must fit on a single line")
-    if not 1 <= len(text) <= MAX_CHARACTERS:
-        raise SystemExit(
-            f"entry must be 1-{MAX_CHARACTERS} characters, got {len(text)}"
+def validate_entry(entry: str) -> None:
+    """Raise ValueError unless *entry* satisfies every format rule.
+
+    Rules enforced:
+    - between 1 and 180 characters long;
+    - a single line (no newline or carriage-return characters);
+    - at most 25 whitespace-separated words, rating token included;
+    - one sentence: the body contains no '.', '!' or '?';
+    - closed by exactly the rating '★★★★☆' after ': '.
+    """
+    if not 1 <= len(entry) <= MAX_CHARACTERS:
+        raise ValueError(
+            f"entry must be 1-{MAX_CHARACTERS} characters, got {len(entry)}"
         )
-    words = text.split()
+
+    if "\n" in entry or "\r" in entry:
+        raise ValueError("entry must be a single line")
+
+    words = entry.split()
+    if not words:
+        raise ValueError("entry must not be blank")
     if len(words) > MAX_WORDS:
-        raise SystemExit(
-            f"entry must be at most {MAX_WORDS} words, got {len(words)}"
-        )
-    rating = text[-RATING_LENGTH:]
-    if len(rating) != RATING_LENGTH or any(
-        symbol not in (FULL_STAR, EMPTY_STAR) for symbol in rating
-    ):
-        raise SystemExit("entry must end with a five-star rating")
-    if rating.count(FULL_STAR) != EXPECTED_FULL_STARS:
-        raise SystemExit("rating must contain exactly four full stars")
-    if rating.count(EMPTY_STAR) != EXPECTED_EMPTY_STARS:
-        raise SystemExit("rating must contain exactly one empty star")
-    body = text[:-RATING_LENGTH]
-    if any(ender in body for ender in SENTENCE_ENDERS):
-        raise SystemExit("entry body must be a single sentence")
-    if not body.endswith(": "):
-        raise SystemExit("rating must follow the review after ': '")
-    if rating != FULL_STAR * EXPECTED_FULL_STARS + EMPTY_STAR:
-        raise SystemExit("full stars must come before the empty star")
-    if len(body.split()) < 2:
-        raise SystemExit("entry body must contain at least two words")
-    return text
+        raise ValueError(f"entry must be at most {MAX_WORDS} words, got {len(words)}")
+
+    if not entry.endswith(RATING_SUFFIX):
+        raise ValueError(f"entry must end with {RATING_SUFFIX!r}")
+
+    body = entry[: -len(RATING_SUFFIX)]
+    if not body.strip():
+        raise ValueError("entry body must not be empty")
+
+    for mark in SENTENCE_ENDERS:
+        if mark in body:
+            raise ValueError(
+                f"entry must be one sentence; body contains {mark!r}"
+            )
+
+    if "★" in body or "☆" in body:
+        raise ValueError("rating stars may appear only in the closing rating")
 
 
-def render(text):
-    """Return the exact bytes-ready text for the output file."""
-    return validate(text) + "\n"
-
-
-def main():
-    """Validate the review, then write it to the output path."""
-    rendered = render(ENTRY)
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(rendered)
+def main() -> None:
+    validate_entry(ENTRY)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
