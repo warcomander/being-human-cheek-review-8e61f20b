@@ -25,6 +25,8 @@ def check(review: str) -> None:
         raise ValueError("review must use single spacing, unpadded")
     if any(mark in review for mark in "\n\r\t"):
         raise ValueError("review must be a single line")
+    if review.count("★") + review.count("☆") != 5:
+        raise ValueError("rating must show exactly five stars")
     if not 1 <= len(review.split()) <= 25:
         raise ValueError("review must be 1-25 words, rating included")
     if not review.endswith(RATING):
