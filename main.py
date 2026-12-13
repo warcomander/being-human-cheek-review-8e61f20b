@@ -1,10 +1,11 @@
-"""A one-line review of being human, written to /output/entry.txt.
+#!/usr/bin/env python3
+"""Write a one-line review of being human to /output/entry.txt.
 
-The joke: the immune system is wildly inconsistent security. A speck of
-pollen triggers a full home-invasion response -- sneezing, streaming eyes,
-total lockdown -- while an entire pizza, arguably the bigger intruder, is
-waved through without so much as a pat-down. Four stars, because the
-overzealous guard is annoying, but the pizza policy is excellent.
+The joke: the immune system is wildly inconsistent security. One speck
+of pollen is treated like a home invasion and triggers a full lockdown,
+while an entire pizza -- by any measure the larger intruder -- is waved
+through completely unsearched. Four stars: the overzealous guard is a
+nuisance, but the pizza policy is excellent.
 """
 
 from pathlib import Path
@@ -14,64 +15,40 @@ ENTRY = (
     "a whole pizza walk in completely unsearched: ★★★★☆"
 )
 
-RATING = "★★★★☆"
-RATING_SUFFIX = f": {RATING}"
+RATING_SUFFIX = ": ★★★★☆"
 OUTPUT_PATH = Path("/output/entry.txt")
-
 MAX_CHARACTERS = 180
 MAX_WORDS = 25
-SENTENCE_ENDERS = ".!?"
 
 
 def validate_entry(entry: str) -> None:
-    """Raise ValueError unless *entry* satisfies every format rule.
+    """Raise ValueError unless the entry obeys every format rule.
 
-    Rules enforced:
-    - between 1 and 180 characters long;
-    - a single line (no newline or carriage-return characters);
-    - at most 25 whitespace-separated words, rating token included;
-    - one sentence: the body contains no '.', '!' or '?';
-    - closed by exactly the rating '★★★★☆' after ': '.
+    The checks mirror the competition format exactly, so a malformed
+    entry fails loudly here instead of being graded as invalid.
     """
     if not 1 <= len(entry) <= MAX_CHARACTERS:
-        raise ValueError(
-            f"entry must be 1-{MAX_CHARACTERS} characters, got {len(entry)}"
-        )
-
-    if "\n" in entry or "\r" in entry:
-        raise ValueError("entry must be a single line")
-
-    # Reject padding and irregular spacing that would otherwise slip past
-    # the length/word checks and alter the one-line presentation.
-    if entry != entry.strip():
-        raise ValueError("entry must not have leading or trailing whitespace")
-    if "\t" in entry or "  " in entry:
-        raise ValueError("entry must use single spaces between words")
-
+        raise ValueError("entry must be 1-180 characters")
+    if "\n" in entry or "\r" in entry or "\t" in entry:
+        raise ValueError("entry must be one line with single spaces")
+    if entry != entry.strip() or "  " in entry:
+        raise ValueError("entry must not have padded spacing")
     words = entry.split()
-    if not words:
-        raise ValueError("entry must not be blank")
-    if len(words) > MAX_WORDS:
-        raise ValueError(f"entry must be at most {MAX_WORDS} words, got {len(words)}")
-
+    if not words or len(words) > MAX_WORDS:
+        raise ValueError("entry must have 1-25 words, rating included")
     if not entry.endswith(RATING_SUFFIX):
-        raise ValueError(f"entry must end with {RATING_SUFFIX!r}")
-
+        raise ValueError("entry must close with the star rating")
     body = entry[: -len(RATING_SUFFIX)]
     if not body.strip():
         raise ValueError("entry body must not be empty")
-
-    for mark in SENTENCE_ENDERS:
+    for mark in ".!?":
         if mark in body:
-            raise ValueError(
-                f"entry must be one sentence; body contains {mark!r}"
-            )
-
+            raise ValueError("entry must be a single sentence")
     if "★" in body or "☆" in body:
-        raise ValueError("rating stars may appear only in the closing rating")
+        raise ValueError("stars belong only in the closing rating")
 
 
-def main() -> None:
+def main():
     validate_entry(ENTRY)
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(ENTRY + "\n", encoding="utf-8")

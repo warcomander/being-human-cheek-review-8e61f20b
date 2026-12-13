@@ -12,7 +12,10 @@ Competition: https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-
 
 ## The joke
 
-The immune system is wildly inconsistent security: a speck of pollen triggers a full home-invasion response, while an entire pizza is waved through completely unsearched. Four stars, because the overzealous guard is annoying, but the pizza policy is excellent.
+The immune system is wildly inconsistent security. A speck of pollen is
+treated like a home invasion and triggers a full lockdown, while an
+entire pizza is waved through completely unsearched. Four stars: the
+overzealous guard is a nuisance, but the pizza policy is excellent.
 
 ## Run
 
@@ -20,14 +23,15 @@ The immune system is wildly inconsistent security: a speck of pollen triggers a 
 python3 -P -s main.py
 ```
 
-This validates the entry and writes it, followed by a newline, as UTF-8 to `/output/entry.txt` (creating `/output` if needed).
+The program validates the entry, then writes it as UTF-8, followed by a
+newline, to `/output/entry.txt`, creating `/output` when needed.
 
 ## Format rules enforced
 
-The program checks the entry before writing anything:
+Before writing anything, the program checks that the entry is:
 
-- 1–180 characters;
-- a single line;
-- at most 25 words, rating token included;
-- one sentence — no `.`, `!` or `?` in the body;
+- between 1 and 180 characters;
+- a single line with single spacing;
+- at most 25 words, the rating token included;
+- one sentence, with no `.`, `!` or `?` in the body;
 - closed by exactly the rating `★★★★☆` after `: `.
