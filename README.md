@@ -8,14 +8,14 @@ Competition: https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-
 
 ## Entry
 
-> My immune system treats pollen like a home invasion but lets a whole pizza walk in completely unsearched: ★★★★☆
+> Pollen gets the full lockdown treatment, but a whole pizza strolls in unsearched like it pays rent: ★★★★☆
 
 ## The joke
 
-The immune system is wildly inconsistent security. A speck of pollen is
-treated like a home invasion and triggers a full lockdown, while an
-entire pizza is waved through completely unsearched. Four stars: the
-overzealous guard is a nuisance, but the pizza policy is excellent.
+The body's security policy is wildly uneven: pollen triggers a full
+lockdown, while an entire pizza strolls in unsearched as if it pays rent.
+Four stars, because the lockdown is miserable but the pizza policy is
+excellent.
 
 ## Run
 
@@ -23,12 +23,12 @@ overzealous guard is a nuisance, but the pizza policy is excellent.
 python3 -P -s main.py
 ```
 
-The program validates the entry, then writes it as UTF-8, followed by a
+The program validates the review, then writes it as UTF-8, followed by a
 newline, to `/output/entry.txt`, creating `/output` when needed.
 
 ## Format rules enforced
 
-Before writing anything, the program checks that the entry is:
+Before writing anything, the program checks that the review is:
 
 - between 1 and 180 characters;
 - a single line with single spacing;
