@@ -22,6 +22,8 @@ def check_shape(line: str) -> None:
         raise ValueError("entry must be 25 words or fewer")
     if not line.endswith("★★★★☆"):
         raise ValueError("review must close with its star rating")
+    if line.count("★") != 4 or line.count("☆") != 1:
+        raise ValueError("rating must be exactly four of five stars")
     if line.count(".") or line.count("!") or line.count("?"):
         raise ValueError("review must be a single sentence")
 
